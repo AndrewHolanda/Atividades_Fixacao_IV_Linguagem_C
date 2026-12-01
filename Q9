@@ -1,0 +1,34 @@
+#include <stdio.h>
+
+int main(void) {
+    float temperatura;
+    const char *classificacao;
+    const char *acimaDe30;
+
+    printf("=== SISTEMA DE CLASSIFICACAO DE TEMPERATURA ===\n");
+    printf("Informe a temperatura em graus Celsius: ");
+
+    if (scanf("%f", &temperatura) != 1) {
+        printf("Entrada invalida.\n");
+        return 1;
+    }
+
+    if (temperatura < 0.0f) {
+        classificacao = "Muito frio";
+    } else if (temperatura <= 15.0f) {
+        classificacao = "Frio";
+    } else if (temperatura <= 25.0f) {
+        classificacao = "Agradavel";
+    } else if (temperatura <= 35.0f) {
+        classificacao = "Quente";
+    } else {
+        classificacao = "Muito quente";
+    }
+
+    acimaDe30 = (temperatura > 30.0f) ? "Sim" : "Nao";
+
+    printf("Classificacao: %s\n", classificacao);
+    printf("A temperatura esta acima de 30 graus? %s\n", acimaDe30);
+
+    return 0;
+}

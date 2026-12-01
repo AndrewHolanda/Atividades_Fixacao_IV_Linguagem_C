@@ -1,0 +1,44 @@
+#include <stdio.h>
+
+int main(void) {
+    float nota1, nota2, nota3, nota4, media;
+    const char *classificacao;
+    const char *situacao;
+
+    printf("=== SISTEMA DE AVALIACAO ACADEMICA ===\n");
+
+    printf("Digite a primeira nota: ");
+    if (scanf("%f", &nota1) != 1) return 1;
+    printf("Digite a segunda nota: ");
+    if (scanf("%f", &nota2) != 1) return 1;
+    printf("Digite a terceira nota: ");
+    if (scanf("%f", &nota3) != 1) return 1;
+    printf("Digite a quarta nota: ");
+    if (scanf("%f", &nota4) != 1) return 1;
+
+    if (nota1 < 0 || nota1 > 10 || nota2 < 0 || nota2 > 10 ||
+        nota3 < 0 || nota3 > 10 || nota4 < 0 || nota4 > 10) {
+        printf("Erro: as notas devem estar entre 0 e 10.\n");
+        return 1;
+    }
+
+    media = (nota1 + nota2 + nota3 + nota4) / 4.0f;
+
+    if (media >= 9.0f) {
+        classificacao = "Excelente";
+    } else if (media >= 7.0f) {
+        classificacao = "Bom";
+    } else if (media >= 5.0f) {
+        classificacao = "Recuperacao";
+    } else {
+        classificacao = "Reprovado";
+    }
+
+    situacao = (media >= 7.0f) ? "Aprovado" : "Nao Aprovado";
+
+    printf("\nMedia: %.2f\n", media);
+    printf("Classificacao: %s\n", classificacao);
+    printf("Situacao: %s\n", situacao);
+
+    return 0;
+}

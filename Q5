@@ -1,0 +1,45 @@
+#include <stdio.h>
+
+int main(void) {
+    int idade;
+    float rendaMensal, valorSolicitado;
+    const char *situacao;
+    const char *apto;
+
+    printf("=== SISTEMA DE APROVACAO PARA CREDITO ===\n");
+
+    printf("Informe a idade: ");
+    if (scanf("%d", &idade) != 1) return 1;
+
+    printf("Informe a renda mensal (R$): ");
+    if (scanf("%f", &rendaMensal) != 1) return 1;
+
+    printf("Informe o valor solicitado (R$): ");
+    if (scanf("%f", &valorSolicitado) != 1) return 1;
+
+    if (idade < 0 || rendaMensal < 0 || valorSolicitado < 0) {
+        printf("Erro: os valores informados nao podem ser negativos.\n");
+        return 1;
+    }
+
+    if (idade < 18) {
+        situacao = "Credito nao permitido";
+    } else if (rendaMensal < 2000.00f) {
+        situacao = "Credito nao recomendado";
+    } else if (rendaMensal < 5000.00f) {
+        situacao = "Analise adicional";
+    } else {
+        situacao = "Credito pre-aprovado";
+    }
+
+    /* A aptidao para prosseguir segue a mesma regra da idade e renda. */
+    apto = (idade >= 18 && rendaMensal >= 2000.00f) ? "Sim" : "Nao";
+
+    printf("\nIdade: %d anos\n", idade);
+    printf("Renda mensal: R$ %.2f\n", rendaMensal);
+    printf("Valor solicitado: R$ %.2f\n", valorSolicitado);
+    printf("Situacao: %s\n", situacao);
+    printf("Cliente apto para prosseguir? %s\n", apto);
+
+    return 0;
+}

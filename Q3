@@ -1,0 +1,33 @@
+#include <stdio.h>
+
+int main(void) {
+    float valorCompra, percentualDesconto, valorDesconto, valorFinal;
+
+    printf("=== SISTEMA DE DESCONTO EM COMPRAS ===\n");
+    printf("Informe o valor da compra (R$): ");
+
+    if (scanf("%f", &valorCompra) != 1 || valorCompra < 0) {
+        printf("Erro: informe um valor valido e nao negativo.\n");
+        return 1;
+    }
+
+    if (valorCompra <= 500.00f) {
+        percentualDesconto = 0.0f;
+    } else if (valorCompra <= 1000.00f) {
+        percentualDesconto = 5.0f;
+    } else if (valorCompra <= 2000.00f) {
+        percentualDesconto = 10.0f;
+    } else {
+        percentualDesconto = 15.0f;
+    }
+
+    valorDesconto = valorCompra * percentualDesconto / 100.0f;
+    valorFinal = valorCompra - valorDesconto;
+
+    printf("\nValor original: R$ %.2f\n", valorCompra);
+    printf("Percentual de desconto: %.0f%%\n", percentualDesconto);
+    printf("Valor do desconto: R$ %.2f\n", valorDesconto);
+    printf("Valor final da compra: R$ %.2f\n", valorFinal);
+
+    return 0;
+}

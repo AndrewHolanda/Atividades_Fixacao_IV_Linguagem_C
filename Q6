@@ -1,0 +1,48 @@
+#include <stdio.h>
+
+int main(void) {
+    int codigoVeiculo;
+    const char *tipoVeiculo;
+    const char *veiculoPesado;
+
+    printf("=== SISTEMA DE TRANSPORTE ===\n");
+    printf("1 - Motocicleta\n");
+    printf("2 - Automovel\n");
+    printf("3 - Van\n");
+    printf("4 - Onibus\n");
+    printf("5 - Caminhao\n");
+    printf("Informe o tipo de veiculo: ");
+
+    if (scanf("%d", &codigoVeiculo) != 1) {
+        printf("Entrada invalida.\n");
+        return 1;
+    }
+
+    switch (codigoVeiculo) {
+        case 1:
+            tipoVeiculo = "Motocicleta";
+            break;
+        case 2:
+            tipoVeiculo = "Automovel";
+            break;
+        case 3:
+            tipoVeiculo = "Van";
+            break;
+        case 4:
+            tipoVeiculo = "Onibus";
+            break;
+        case 5:
+            tipoVeiculo = "Caminhao";
+            break;
+        default:
+            printf("Opcao de veiculo invalida.\n");
+            return 1;
+    }
+
+    veiculoPesado = (codigoVeiculo == 4 || codigoVeiculo == 5) ? "Sim" : "Nao";
+
+    printf("\nVeiculo selecionado: %s\n", tipoVeiculo);
+    printf("E um veiculo pesado? %s\n", veiculoPesado);
+
+    return 0;
+}

@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+int main(void) {
+    int idade;
+    const char *faixaEtaria;
+    const char *maiorDeIdade;
+
+    printf("=== SISTEMA DE FAIXA ETARIA ===\n");
+    printf("Informe a idade: ");
+
+    if (scanf("%d", &idade) != 1 || idade < 0) {
+        printf("Erro: informe uma idade valida.\n");
+        return 1;
+    }
+
+    if (idade <= 12) {
+        faixaEtaria = "Crianca";
+    } else if (idade <= 17) {
+        faixaEtaria = "Adolescente";
+    } else if (idade <= 59) {
+        faixaEtaria = "Adulto";
+    } else {
+        faixaEtaria = "Idoso";
+    }
+
+    maiorDeIdade = (idade >= 18) ? "Sim" : "Nao";
+
+    printf("Faixa etaria: %s\n", faixaEtaria);
+    printf("E maior de idade? %s\n", maiorDeIdade);
+
+    return 0;
+}
